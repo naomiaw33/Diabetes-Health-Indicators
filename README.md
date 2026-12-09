@@ -18,11 +18,13 @@ Diabetes is a major public health concern, and socioeconomic circumstances and a
 
 ## 3. Data
 
-The [Diabetes Health Indicators Dataset](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset) is publicly available on Kaggle and is derived from the CDC's [2015 Behavioral Risk Factor Surveillance System (BRFSS)](https://www.cdc.gov/brfss/annual_data/annual_2015.html).
+The [Diabetes Health Indicators Dataset](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset), published by Alex Teboul on Kaggle, is a processed version of the CDC's [2015 Behavioral Risk Factor Surveillance System (BRFSS)](https://www.cdc.gov/brfss/annual_data/annual_2015.html). The original survey dataset is also [available on Kaggle](https://www.kaggle.com/datasets/cdc/behavioral-risk-factor-surveillance-system). The dataset preparation and cleaning procedures are documented in the uploader's [data cleaning notebook](https://www.kaggle.com/code/alexteboul/diabetes-health-indicators-dataset-notebook).
 
 The three-class CSV file contains 253,680 observations and 21 predictors, including demographic, physical health, mental health, lifestyle, socioeconomic, and healthcare access indicators. The target variable, `Diabetes_012`, contains three categories: no diabetes (213,703 observations), prediabetes (4,631 observations), and diabetes (35,346 observations).
 
 The dataset was successfully downloaded and loaded. It is approximately 21.6 MB and contains no missing values represented as NaN.
+
+**Data access and license:** The dataset is distributed under [CC0 1.0 Universal (Public Domain)](https://creativecommons.org/publicdomain/zero/1.0/). The three-class CSV file is included in the repository's `data/` directory. The data check can be reproduced by running `data_check.ipynb` from the repository root.
 
 
 

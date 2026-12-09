@@ -225,6 +225,7 @@ __marimo__/
 
 # Raw data
 data/*.csv
+!data/diabetes_012_health_indicators_BRFSS2015.csv
 
 # PyCharm
 .idea/
