@@ -39,6 +39,12 @@ Two feature sets will initially be compared:
 
 ## 5. Approach
 
+- **Baseline:** Logistic regression using the 16 predictors in feature set A. A majority-class classifier will also serve as a simple performance reference.
+- **Models:** Logistic regression and a small feedforward neural network will each be trained using feature sets A and B to evaluate the additional predictive value of socioeconomic and healthcare access indicators. Comparing the two model types will also help assess whether modeling nonlinear relationships and interactions improves classification performance.
+- **Data splitting:** A stratified 60/20/20 training, validation, and test split will preserve class proportions, particularly for the underrepresented prediabetes category. Preprocessing parameters will be determined using only the training data, and the test set will be reserved for final evaluation.
+- **Evaluation:** Macro-averaged F1-score will be the primary metric because it gives equal importance to each target class despite class imbalance. Per-class precision, recall, and confusion matrices will provide additional insight into model performance.
+- **Optional extension:** If time permits, the effect of training sample size on the relative performance of logistic regression and neural networks will also be investigated.
+
 
 
 ## 6. Data Check
@@ -56,7 +62,25 @@ Despite the class imbalance, the dataset contains a sufficient number of observa
 
 ## 7. Risks
 
+- **Class imbalance:** Prediabetes accounts for only 1.83% of observations, which may make this category difficult to classify. Class weighting and per-class evaluation will be considered.
+- **Data quality:** The dataset is derived from self-reported survey responses and has undergone prior preprocessing. Identical rows and potential biases introduced during data preparation may affect model performance.
+- **Limited generalizability:** The data are cross-sectional and were collected in 2015. Healthcare access may also influence the likelihood of receiving a diabetes diagnosis. Therefore, the results cannot establish causal relationships or predict future diabetes risk.
+- **Model complexity:** Neural networks may overfit or provide little improvement over logistic regression.
+
+**Fallback plan:** If multiclass classification proves too challenging, the project will be simplified to binary classification of reported diabetes status. If time or computational constraints arise, the analysis will prioritize logistic regression and the comparison of feature sets A and B, omitting optional experiments.
+
 
 
 ## 8. Timeline
 
+| Week | Milestone |
+|---|---|
+| 1 | Review relevant scientific literature, verify data quality and finalize the experimental design. |
+| 2 | Split the dataset, conduct training-set exploratory data analysis, and develop preprocessing procedures. |
+| 3 | Implement the majority-class baseline and logistic regression models. |
+| 4-5 | Develop and train neural networks using both feature sets. |
+| 6 | Tune hyperparameters and investigate methods for addressing class imbalance. |
+| 7 | Compare validation performance across feature sets and model types, and finalize model selection. |
+| 8 | Conduct final test-set evaluation, per-class error analysis, and scientific interpretation. |
+| 9 | Conduct optional training sample size experiments if time permits, or address remaining issues. |
+| 10 | Finalize documentation, verify reproducibility, and prepare the final project presentation. |
