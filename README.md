@@ -8,7 +8,7 @@ Can incorporating socioeconomic and healthcare access indicators improve the cla
 
 ## 2. Motivation
 
-Socioeconomic circumstances and healthcare access may be associated with both diabetes status and the likelihood of receiving a diagnosis. This project may help public health researchers understand whether socioeconomic and healthcare access indicators provide additional predictive information beyond demographic, health, and lifestyle indicators.
+Socioeconomic circumstances and healthcare access may influence diabetes status and the likelihood of receiving a diagnosis. This project may help public health researchers assess the predictive value of these indicators.
 
 ## 3. Data
 
@@ -41,9 +41,7 @@ This is a multiclass classification task in which each observation represents an
 
 ## 6. Data Check
 
-The dataset was successfully loaded in `data_check.ipynb`, confirming 253,680 observations, 21 predictors, no NaN values, and consistent variable coding. The target distribution was visualized: class 0 (84.24%), class 1 (1.83%), and class 2 (13.93%).
-
-The 23,899 identical rows (9.42%) were retained because identical survey responses do not necessarily indicate duplicate respondents. The dataset appears computationally manageable and feasible for the 10-week project.
+The dataset was successfully loaded in `data_check.ipynb`, confirming 253,680 observations, 21 predictors, no NaN values, and consistent variable coding. The target distribution was visualized: class 0 (84.24%), class 1 (1.83%), and class 2 (13.93%). The 23,899 identical rows (9.42%) were retained because identical responses do not necessarily indicate duplicate respondents. The dataset appears computationally feasible for the 10-week project.
 
 ## 7. Risks
 
@@ -52,7 +50,7 @@ The 23,899 identical rows (9.42%) were retained because identical survey respons
 - **Generalizability:** The data are self-reported, from one point in time, and from 2015. Healthcare access may influence diagnosis. Results cannot establish causality or future diabetes risk.
 - **Model complexity:** Neural networks may overfit or provide little improvement over logistic regression.
 
-**Fallback plan:** Simplify to binary classification if necessary. If time or computational constraints arise, prioritize logistic regression and feature set comparisons over neural networks and optional experiments.
+**Fallback plan:** Simplify to binary classification if necessary. If resources are limited, prioritize logistic regression and feature set comparisons.
 
 ## 8. Timeline
 
