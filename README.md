@@ -20,7 +20,9 @@ Diabetes is a major public health concern, and socioeconomic circumstances and a
 
 The [Diabetes Health Indicators Dataset](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset), published by Alex Teboul on Kaggle, is a processed version of the CDC's [2015 Behavioral Risk Factor Surveillance System (BRFSS)](https://www.cdc.gov/brfss/annual_data/annual_2015.html). The original survey dataset is also [available on Kaggle](https://www.kaggle.com/datasets/cdc/behavioral-risk-factor-surveillance-system). The dataset preparation and cleaning procedures are documented in the uploader's [data cleaning notebook](https://www.kaggle.com/code/alexteboul/diabetes-health-indicators-dataset-notebook).
 
-The three-class CSV file contains 253,680 observations and 21 predictors, including demographic, physical health, mental health, lifestyle, socioeconomic, and healthcare access indicators. The target variable, `Diabetes_012`, contains three categories: no diabetes (213,703 observations), prediabetes (4,631 observations), and diabetes (35,346 observations).
+The original dataset contained 441,456 survey responses and 330 variables. During the uploader's data preparation process, relevant variables were selected, observations with missing, unknown, or refused responses were removed, and variables were recoded into numerical formats. Approximately 57.46% of the original observations were retained.
+
+The three-class CSV file contains 253,680 observations and 21 predictors, including demographic, physical health, mental health, lifestyle, socioeconomic, and healthcare access indicators. The target variable, `Diabetes_012`, contains three categories: no diabetes or diabetes only during pregnancy (213,703 observations), prediabetes or borderline diabetes (4,631 observations), and diabetes excluding pregnancy-only diabetes (35,346 observations).
 
 The dataset was successfully downloaded and loaded. It is approximately 21.6 MB and contains no missing values represented as NaN.
 
@@ -42,7 +44,7 @@ Two feature sets will initially be compared:
 ## 5. Approach
 
 - **Baseline:** Logistic regression using the 16 predictors in feature set A. A majority-class classifier will also serve as a simple performance reference.
-- **Models:** Logistic regression and a small feedforward neural network will each be trained using feature sets A and B to evaluate the additional predictive value of socioeconomic and healthcare access indicators. Comparing the two model types will also help assess whether modeling nonlinear relationships and interactions improves classification performance.
+- **Models:** Logistic regression and a small neural network (multilayer perceptron) will each be trained using feature sets A and B to evaluate the additional predictive value of socioeconomic and healthcare access indicators. Comparing the two model types will also help assess whether modeling nonlinear relationships and interactions improves classification performance.
 - **Data splitting:** A stratified 60/20/20 training, validation, and test split will preserve class proportions, particularly for the underrepresented prediabetes category. Preprocessing parameters will be determined using only the training data, and the test set will be reserved for final evaluation.
 - **Evaluation:** Macro-averaged F1-score will be the primary metric because it gives equal importance to each target class despite class imbalance. Per-class precision, recall, and confusion matrices will provide additional insight into model performance.
 - **Optional extension:** If time permits, the effect of training sample size on the relative performance of logistic regression and neural networks will also be investigated.
@@ -55,8 +57,9 @@ The dataset was successfully loaded and examined in `data_check.ipynb`. The prel
 
 - **Dimensions:** 253,680 observations and 21 input features, including all predictors needed for the proposed research question.
 - **Missing Values:** No missing values represented as NaN.
-- **Target Distribution:** 213,703 no diabetes (84.24%), 4,631 prediabetes (1.83%), and 35,346 diabetes (13.93%) observations, visualized using a bar plot.
+- **Target Distribution:** 213,703 no diabetes or pregnancy-only diabetes (84.24%), 4,631 prediabetes or borderline diabetes (1.83%), and 35,346 diabetes excluding pregnancy-only diabetes (13.93%) observations, visualized using a bar plot.
 - **Identical Rows:** 23,899 (9.42%), which were kept because identical survey responses do not necessarily indicate duplicate respondents.
+- **Variable Coding:** Observed values are consistent with the expected coding of all 22 variables. No unexpected category codes were identified.
 
 Despite the class imbalance, the dataset contains a sufficient number of observations in each category for the proposed classification task. Stratified sampling and evaluation metrics that account for all three classes will be important. Overall, the dataset appears computationally manageable and feasible for the proposed 10-week project.
 
@@ -65,7 +68,7 @@ Despite the class imbalance, the dataset contains a sufficient number of observa
 ## 7. Risks
 
 - **Class imbalance:** Prediabetes accounts for only 1.83% of observations, which may make this category difficult to classify. Class weighting and per-class evaluation will be considered.
-- **Data quality:** The dataset is derived from self-reported survey responses and has undergone prior preprocessing. Identical rows and potential biases introduced during data preparation may affect model performance.
+- **Data quality and selection bias:** The dataset is based on self-reported survey responses. Approximately 42.54% of the original observations were excluded during data cleaning. Respondents with incomplete, unknown, or refused responses may differ systematically from those retained, potentially introducing selection bias.
 - **Limited generalizability:** The data are cross-sectional and were collected in 2015. Healthcare access may also influence the likelihood of receiving a diabetes diagnosis. Therefore, the results cannot establish causal relationships or predict future diabetes risk.
 - **Model complexity:** Neural networks may overfit or provide little improvement over logistic regression.
 
